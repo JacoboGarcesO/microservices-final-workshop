@@ -24,12 +24,10 @@
 							}
 						},
 						"url": {
-							"raw": "http://localhost:8085/api/v1/auth/register",
-							"protocol": "http",
+							"raw": "{{server}}/api/v1/auth/register",
 							"host": [
-								"localhost"
+								"{{server}}"
 							],
-							"port": "8085",
 							"path": [
 								"api",
 								"v1",
@@ -72,12 +70,10 @@
 							}
 						},
 						"url": {
-							"raw": "http://localhost:8085/api/v1/auth",
-							"protocol": "http",
+							"raw": "{{server}}/api/v1/auth",
 							"host": [
-								"localhost"
+								"{{server}}"
 							],
-							"port": "8085",
 							"path": [
 								"api",
 								"v1",
@@ -376,13 +372,13 @@
 						"header": [
 							{
 								"key": "Authorization",
-								"value": "Bearer eyJhbGciOiJIUzM4NCJ9.eyJzdWIiOiJ1c2VyMDEiLCJpYXQiOjE3NTU1NDIzMjMsImV4cCI6MTc1NTYyODcyM30.kvbQP91JISFI9dVrXGChqg7BlMN53VgxMHHwtuf5r5rADSFb4tSQ-7nRLltpI0JZ",
+								"value": "{{access_token}}",
 								"type": "text"
 							}
 						],
 						"body": {
 							"mode": "raw",
-							"raw": "{\r\n    \"sourceAccountNumber\": \"0000000001\",\r\n    \"destinationAccountNumber\": \"0000000002\",\r\n    \"amount\": 100.00\r\n\r\n}",
+							"raw": "{\r\n    \"sourceAccountNumber\": \"0000000001\",\r\n    \"destinationAccountNumber\": \"0000000002\",\r\n    \"amount\": 100.00\r\n}",
 							"options": {
 								"raw": {
 									"language": "json"
@@ -390,12 +386,10 @@
 							}
 						},
 						"url": {
-							"raw": "http://localhost:8080/api/v1/transaction",
-							"protocol": "http",
+							"raw": "{{server}}/api/v1/transaction",
 							"host": [
-								"localhost"
+								"{{server}}"
 							],
-							"port": "8080",
 							"path": [
 								"api",
 								"v1",
