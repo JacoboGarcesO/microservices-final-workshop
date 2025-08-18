@@ -1,0 +1,7 @@
+
+services:
+  config:
+    banks-service:
+      id: bank-service
+      url: http://localhost:8081
+      path: /api/bank

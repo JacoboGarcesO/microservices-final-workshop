@@ -1,0 +1,18 @@
+spring:
+  application:
+    name: accounts-service
+  r2dbc:
+    url: r2dbc:h2:mem:///accounts
+    username: sa
+    password:
+
+server:
+  port: 8082
+
+services:
+  config:
+    bank-service:
+      url: http://localhost:8081/api/v1/bank/{code}
+    transaction-service:
+      host: localhost
+      port: 50051

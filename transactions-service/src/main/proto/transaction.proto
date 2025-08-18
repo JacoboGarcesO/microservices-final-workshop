@@ -1,0 +1,24 @@
+syntax = "proto3";
+
+option java_package = "org.example.accountservice.grpc";
+option java_multiple_files = true;
+option java_outer_classname = "TransactionProto";
+
+message TransactionRequest {
+    int64 accountId = 1;
+}
+
+message Transaction {
+    int64 id = 1;
+    string type = 2;
+    string amount = 3;
+    string date = 4;
+}
+
+message TransactionResponse {
+    repeated Transaction transactions = 1;
+}
+
+service TransactionService {
+    rpc GetTransactions (TransactionRequest) returns (TransactionResponse);
+}
