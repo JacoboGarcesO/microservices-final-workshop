@@ -1,9 +1,3 @@
-pluginManagement {
-    repositories {
-        mavenCentral()
-    }
-}
-
 rootProject.name = 'microservices-final-workshop'
 include 'api-gateway'
 include 'banks-service'
