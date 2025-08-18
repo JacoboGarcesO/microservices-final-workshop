@@ -11,9 +11,6 @@ allprojects {
 
     repositories {
         mavenCentral()
-        maven {
-            url "https://artifactory.apps.bancolombia.com/maven-bancolombia"
-        }
     }
 }
 
