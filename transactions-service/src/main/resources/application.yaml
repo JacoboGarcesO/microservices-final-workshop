@@ -1,0 +1,32 @@
+spring:
+  application:
+    name: transaction-service
+  r2dbc:
+    url: r2dbc:h2:mem:///transactions
+    username: sa
+    password:
+  sql:
+    init:
+      mode: always
+  grpc:
+    server:
+      port: 50051
+  rabbitmq:
+    addresses: amqps://xrpljgsn:nR5gZOZ0ROSxjmGBK4O4Zs8T1aj99y0E@jackal.rmq.cloudamqp.com/xrpljgsn
+
+server:
+  port: 8083
+
+services:
+  config:
+    account-service:
+      urlGetAccount: http://localhost:8082/api/v1/account/{accountNumber}
+      urlDeposit: http://localhost:8082/api/v1/account/{accountNumber}/deposit
+      urlWithdraw: http://localhost:8082/api/v1/account/{accountNumber}/withdraw
+
+event:
+  config:
+    transfer-event:
+      queueName: "transfer-queue"
+      exchangeName: "transfer-exchange"
+      routingKey: "transfer-routing-key"

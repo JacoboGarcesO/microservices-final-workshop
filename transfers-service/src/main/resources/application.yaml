@@ -1,0 +1,24 @@
+spring:
+  application:
+    name: transfers-service
+  r2dbc:
+    url: r2dbc:h2:mem:///transactions
+    username: sa
+    password:
+  rabbitmq:
+    addresses: amqps://xrpljgsn:nR5gZOZ0ROSxjmGBK4O4Zs8T1aj99y0E@jackal.rmq.cloudamqp.com/xrpljgsn
+
+server:
+  port: 8084
+
+services:
+  config:
+    transaction-service:
+      urlDepositTransaction: http://localhost:8083/api/v1/transaction/deposit
+
+event:
+  config:
+    transfer-event:
+      queueName: "transfer-queue"
+      exchangeName: "transfer-exchange"
+      routingKey: "transfer-routing-key"
