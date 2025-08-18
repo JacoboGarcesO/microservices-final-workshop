@@ -63,6 +63,8 @@ public class TransactionService {
 
         return repository.save(transactionWithdrawal)
                 .flatMap(savedTransaction ->
+                        accountService.withdraw(newTransaction))
+                .flatMap(withdraw ->
                         transferPublisher.publishTransferEvent(TransactionMapper.toDTO(destinationAccount, transactionDeposit))
                 )
                 .thenReturn(newTransaction);
