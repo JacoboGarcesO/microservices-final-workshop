@@ -1,0 +1,17 @@
+spring:
+  application:
+    name: auth-service
+  r2dbc:
+    url: r2dbc:h2:mem:///users
+    username: sa
+    password:
+  sql:
+    init:
+      mode: always
+
+server:
+  port: 8085
+
+
+jwt:
+  secret: 09879856YNB6B824H5JLKSGKLNKLDASJGFBNSD87254ljkhs

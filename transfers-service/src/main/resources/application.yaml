@@ -13,10 +13,8 @@ server:
 
 services:
   config:
-    account-service:
-      urlGetAccount: http://localhost:8082/api/v1/account/{accountId}
-      urlDeposit: http://localhost:8082/api/v1/account/{accountNumber}/deposit
-      urlWithdraw: http://localhost:8082/api/v1/account/{accountNumber}/withdraw
+    transaction-service:
+      urlDepositTransaction: http://localhost:8083/api/v1/transaction/deposit
 
 event:
   config:

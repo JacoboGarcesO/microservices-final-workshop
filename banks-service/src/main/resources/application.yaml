@@ -5,6 +5,9 @@ spring:
     url: r2dbc:h2:mem:///banks
     username: sa
     password:
+  sql:
+    init:
+      mode: always
 
 server:
   port: 8081

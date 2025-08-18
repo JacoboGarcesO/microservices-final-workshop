@@ -9,12 +9,15 @@ import org.springframework.context.annotation.Configuration;
 @ConfigurationProperties(prefix = "services.config")
 public class RoutesProperties {
 
-    private RouteProperties banksService;
+    private RouteProperties bankService;
+    private RouteProperties accountService;
+    private RouteProperties transactionService;
+    private RouteProperties authService;
 
     @Data
     public static class RouteProperties {
         private String id;
-        private String url;
+        private String uri;
         private String path;
     }
 }

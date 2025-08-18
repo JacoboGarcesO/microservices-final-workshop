@@ -5,6 +5,9 @@ spring:
     url: r2dbc:h2:mem:///transactions
     username: sa
     password:
+  sql:
+    init:
+      mode: always
   grpc:
     server:
       port: 50051

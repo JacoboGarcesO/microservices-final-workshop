@@ -4,6 +4,7 @@ package org.example.transactionsservice.service;
 import lombok.RequiredArgsConstructor;
 import org.example.transactionsservice.dto.AccountDTO;
 import org.example.transactionsservice.dto.CreateTransactionDTO;
+import org.example.transactionsservice.dto.ExternalTransactionDTO;
 import org.example.transactionsservice.mapper.TransactionMapper;
 import org.example.transactionsservice.mapper.TransactionType;
 import org.example.transactionsservice.model.Transaction;
@@ -25,6 +26,7 @@ public class TransactionService {
     public static final String TRANSACTION_AMOUNT_MUST_BE_GREATER_THAN_ZERO = "Transaction amount must be greater than zero";
     public static final String INSUFFICIENT_BALANCE_IN_SOURCE_ACCOUNT = "Insufficient balance in source account";
     public static final String SOURCE_AND_DESTINATION_ACCOUNTS_CANNOT_BE_THE_SAME = "Source and destination accounts cannot be the same";
+
 
     public Mono<CreateTransactionDTO> create(CreateTransactionDTO newTransaction) {
         return Mono.zip(
@@ -63,7 +65,7 @@ public class TransactionService {
                 .flatMap(savedTransaction ->
                         transferPublisher.publishTransferEvent(TransactionMapper.toDTO(destinationAccount, transactionDeposit))
                 )
-                .flatMap(movements -> Mono.just(newTransaction));
+                .thenReturn(newTransaction);
     }
 
     public Mono<Boolean> transactionValidations(CreateTransactionDTO newTransaction,
@@ -80,6 +82,15 @@ public class TransactionService {
         }
 
         return Mono.just(Boolean.TRUE);
+    }
+
+    public Mono<ExternalTransactionDTO> deposit(ExternalTransactionDTO newTransaction) {
+        return repository.save(TransactionMapper.toEntity(newTransaction, TransactionType.DEPOSIT))
+                .flatMap(savedTransaction -> {
+                    CreateTransactionDTO transactionDTO = TransactionMapper.toDTO(newTransaction);
+                    return accountService.deposit(transactionDTO)
+                            .thenReturn(newTransaction);
+                });
     }
 
 }

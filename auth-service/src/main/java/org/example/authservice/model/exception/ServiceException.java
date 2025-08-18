@@ -1,4 +1,4 @@
-package org.example.transfersservice.model.exception;
+package org.example.authservice.model.exception;
 
 import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonProperty;

@@ -6,11 +6,9 @@ import org.springframework.context.annotation.Configuration;
 
 @Data
 @Configuration
-@ConfigurationProperties(prefix = "services.config.account-service")
-public class AccountServiceProperties {
+@ConfigurationProperties(prefix = "services.config.transaction-service")
+public class TransactionServiceProperties {
 
-    private String urlGetAccount;
-    private String urlDeposit;
-    private String urlWithdraw;
+    private String urlDepositTransaction;
 
 }

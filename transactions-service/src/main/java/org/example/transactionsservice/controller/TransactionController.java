@@ -2,6 +2,7 @@ package org.example.transactionsservice.controller;
 
 import lombok.RequiredArgsConstructor;
 import org.example.transactionsservice.dto.CreateTransactionDTO;
+import org.example.transactionsservice.dto.ExternalTransactionDTO;
 import org.example.transactionsservice.service.TransactionService;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
@@ -20,5 +21,11 @@ public class TransactionController {
     public Mono<CreateTransactionDTO> transaction(@RequestBody CreateTransactionDTO transaction) {
         return service.create(transaction);
     }
+
+    @PostMapping("/deposit")
+    public Mono<ExternalTransactionDTO> transaction(@RequestBody ExternalTransactionDTO transaction) {
+        return service.deposit(transaction);
+    }
+
 
 }

@@ -3,6 +3,7 @@ pluginManagement {
         maven {
             url "https://artifactory.apps.bancolombia.com/maven-bancolombia"
         }
+        mavenCentral()
     }
 }
 
@@ -12,3 +13,4 @@ include 'banks-service'
 include 'accounts-service'
 include 'transactions-service'
 include 'transfers-service'
+include 'auth-service'
