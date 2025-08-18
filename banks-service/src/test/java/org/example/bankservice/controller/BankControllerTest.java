@@ -1,6 +1,9 @@
 package org.example.bankservice.controller;
 
+import org.example.bankservice.controller.exception.GlobalExceptionHandler;
 import org.example.bankservice.dto.BankDTO;
+import org.example.bankservice.dto.ErrorDTO;
+import org.example.bankservice.model.exception.ServiceException;
 import org.example.bankservice.service.BankService;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -8,6 +11,7 @@ import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
+import org.springframework.stereotype.Service;
 import org.springframework.test.web.reactive.server.WebTestClient;
 import reactor.core.publisher.Flux;
 import reactor.core.publisher.Mono;
@@ -30,7 +34,10 @@ class BankControllerTest {
 
     @BeforeEach
     void setUp() {
-        webTestClient = WebTestClient.bindToController(bankController).build();
+        webTestClient = WebTestClient
+                .bindToController(bankController)
+                .controllerAdvice(new GlobalExceptionHandler())
+                .build();
     }
 
     @Test
@@ -73,6 +80,48 @@ class BankControllerTest {
                     assertEquals(bank1.getCode(), queryBank.getCode());
                     assertEquals(bank1.getName(), queryBank.getName());
                     assertEquals(bank1.getCountry(), queryBank.getCountry());
+                });
+
+        verify(bankService).getByCode(anyString());
+    }
+
+    @Test
+    void testGetByCodeWhenNotFound() {
+        String code = "001";
+
+        ServiceException serviceException = new ServiceException("Bank not found", 404);
+        when(bankService.getByCode(anyString()))
+                .thenReturn(Mono.error(serviceException));
+
+        webTestClient.get()
+                .uri("/api/v1/bank/" + code)
+                .exchange()
+                .expectStatus()
+                .isNotFound()
+                .expectBody(ErrorDTO.class)
+                .value(errorDTO -> {
+                    assertEquals(404, errorDTO.getStatus());
+                });
+
+        verify(bankService).getByCode(anyString());
+    }
+
+    @Test
+    void testGetByCodeWhenInternalServerError() {
+        String code = "001";
+
+        RuntimeException exception = new RuntimeException("Internal Server Error");
+        when(bankService.getByCode(anyString()))
+                .thenReturn(Mono.error(exception));
+
+        webTestClient.get()
+                .uri("/api/v1/bank/" + code)
+                .exchange()
+                .expectStatus()
+                .is5xxServerError()
+                .expectBody(ErrorDTO.class)
+                .value(errorDTO -> {
+                    assertEquals(500, errorDTO.getStatus());
                 });
 
         verify(bankService).getByCode(anyString());
