@@ -1,0 +1,5 @@
+rootProject.name = 'Banco_final'
+include 'api-gateway'
+include 'banks-service'
+include 'banks-service:auth-service'
+include 'auth-service'
